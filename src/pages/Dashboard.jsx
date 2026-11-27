@@ -19,7 +19,7 @@
 
 // export default Dashboard;
 
-import Navbar from '../components/Navbar.jsx';
+import Header from '../components/Header.jsx';
 import Icon from '../components/Icon.jsx';
 import '../css/home.css';
 
@@ -28,7 +28,7 @@ const ROLE_LABELS = { ADMIN: 'Администратор', EMPLOYEE: 'Служи
 function Dashboard({ user, onLogout }) {
     return (
         <div className="public-site">
-            <Navbar user={user} dashboard onLogout={onLogout}/>
+            <Header user={user} dashboard onLogout={onLogout} />
             <main className="account-main">
                 <div className="account-header">
                     <div>

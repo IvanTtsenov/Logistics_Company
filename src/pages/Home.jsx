@@ -1,5 +1,4 @@
-
-import Navbar from '../components/Navbar.jsx';
+import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import Icon from '../components/Icon.jsx';
 import '../css/home.css';
@@ -7,7 +6,7 @@ import '../css/home.css';
 function Home({ user, onNavigate, onLogout }) {
     return (
         <div className="public-site">
-            <Navbar user={user} onNavigate={onNavigate} onLogout={onLogout} />
+            <Header user={user} onLogout={onLogout} />
 
             <main>
                 {/* Hero Section */}
