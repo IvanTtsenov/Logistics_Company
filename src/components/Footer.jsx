@@ -1,4 +1,3 @@
-
 import '../css/footer.css';
 
 function Footer() {
