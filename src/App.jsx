@@ -38,7 +38,7 @@ function App() {
             .then((user) => { if (active) setSession({ ...stored, user }); })
             .catch(() => {
                 clearAuthSession();
-                if (active) setSession(null); // <Protected> redirects to /login automatically
+                if (active) setSession(null);
             })
             .finally(() => { if (active) setCheckingSession(false); });
 
@@ -55,10 +55,11 @@ function App() {
         setSession(null);
         navigate('/');
     }
+
     return (
         <>
             <Routes>
-                <Route path="/" element={<Home user={session?.user} onLogout={handleLogout} />} />
+                <Route path="/" element={<Home user={session?.user} onNavigate={navigate} onLogout={handleLogout} />} />
 
                 <Route element={<LoggedOut session={session} />}>
                     <Route path="/login" element={<Login onLogin={handleLogin} />} />
