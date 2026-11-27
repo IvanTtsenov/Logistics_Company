@@ -1,4 +1,4 @@
-import Navbar from '../components/Navbar.jsx';
+import Navbar from '../components/Header.jsx';
 import Icon from '../components/Icon.jsx';
 import '../css/home.css';
 
