@@ -270,7 +270,7 @@
     font-size: 12px;
 }
 
-.login-register-link button {
+.login-register-link a {
     border: none;
     background: transparent;
     color: #3565e1;
@@ -278,7 +278,7 @@
     font-weight: 850;
 }
 
-.login-register-link button:hover {
+.login-register-link a:hover {
     text-decoration: underline;
 }
 
