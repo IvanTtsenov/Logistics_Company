@@ -9,12 +9,12 @@ import { getCurrentUser } from './services/api.js';
 import { clearAuthSession, readAuthSession, saveAuthSession } from './services/authService.js';
 
 // /login and /register: only for logged-out users
-function LoggedOut({ session }) {
+function OnlyLoggedOutPages({ session }) {
     return session ? <Navigate to="/dashboard" replace /> : <Outlet />;
 }
 
 // /dashboard: only for logged-in users
-function LoggedIn({ session, checking }) {
+function LoggedInOrOut({ session, checking }) {
     if (checking) {
         return <div className="app-loading" role="status">Проверка на сесията...</div>;
     }
@@ -64,12 +64,12 @@ function App() {
             <Routes>
                 <Route path="/" element={<Home user={session?.user} onNavigate={navigate} onLogout={handleLogout} />} />
 
-                <Route element={<LoggedOut session={session} />}>
+                <Route element={<OnlyLoggedOutPages session={session} />}>
                     <Route path="/login" element={<Login onLogin={handleLogin} />} />
                     <Route path="/register" element={<Register />} />
                 </Route>
 
-                <Route element={<LoggedIn session={session} checking={checkingSession} />}>
+                <Route element={<LoggedInOrOut session={session} checking={checkingSession} />}>
                     <Route path="/dashboard" element={<Dashboard user={session?.user} onLogout={handleLogout} />} />
                 </Route>
 
