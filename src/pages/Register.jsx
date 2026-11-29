@@ -1,4 +1,7 @@
-import "../css/forms.css";
+import "../css/register.css";
+import "../css/registerMobile.css";
+import "../css/registerTablet.css";
+
 import { register } from "../services/api";
 import { Link, useNavigate } from 'react-router';
 import { useState } from 'react';
@@ -14,12 +17,12 @@ function Register() {
         const data = Object.fromEntries(new FormData(e.target));
 
         if (data.firstName.trim().length <= 1) {
-            setError("Името трябва да е поне 2 символа!");
+            setError("Името трябва да е поне 2 символа");
             return;
         }
 
         if (data.password.length < 6) {
-            setError("паролата трябва да е поне 6 символа");
+            setError("Паролата трябва да е поне 6 символа");
             return;
         }
 

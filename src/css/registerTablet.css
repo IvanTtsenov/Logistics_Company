@@ -1,0 +1,27 @@
+@media (min-width: 600px) and (min-height: 561px) {
+    .register-page {
+        padding: 32px;
+    }
+
+    .register-form {
+        padding: 32px;
+    }
+
+    .register-form h2 {
+        font-size: 24px;
+    }
+
+    .register-form label {
+        margin-top: 16px;
+    }
+}
+
+@media (min-width: 1024px) and (min-height: 561px) {
+    .register-form {
+        max-width: 440px;
+    }
+
+    .register-form button[type="submit"]:hover {
+        transform: translateY(-1px);
+    }
+}
