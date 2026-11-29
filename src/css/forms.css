@@ -77,3 +77,54 @@
     border: 1px solid #fecaca;
     border-radius: 8px;
 }
+
+.register-input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.register-input-wrapper > svg {
+    position: absolute;
+    left: 14px;
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.register-input-wrapper input {
+    width: 100%;
+    padding-left: 44px;
+}
+
+.register-input-wrapper:focus-within > svg {
+    color: #f97316;
+}
+
+.register-input-wrapper .toggle-password {
+    position: absolute;
+    right: 10px;
+    display: flex;
+    align-items: center;
+    padding: 6px;
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    width: auto;
+    margin: 0;
+}
+
+.register-input-wrapper .toggle-password:hover {
+    color: #334155;
+}
+
+.register-input-wrapper:has(.toggle-password) input {
+    padding-right: 44px;
+}
+
+.register-form button[type="submit"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}

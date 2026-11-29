@@ -2,11 +2,12 @@ import "../css/forms.css";
 import { register } from "../services/api";
 import { Link, useNavigate } from 'react-router';
 import { useState } from 'react';
-
+import Icon from '../components/Icon.jsx';
 
 function Register() {
     const navigate = useNavigate();
-     const [error, setError] = useState('');
+    const [error, setError] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
 
     async function handleSubmit(e) {
         e.preventDefault();
@@ -42,27 +43,58 @@ function Register() {
                     <h2>Регистрация</h2>
 
                     <label htmlFor="firstName">Име</label>
-                    <input id="firstName" type="text" name="firstName" required />
+                    <div className="register-input-wrapper">
+                        <Icon name="user" size={19} />
+                        <input id="firstName" type="text" name="firstName" autoComplete="given-name" required />
+                    </div>
 
                     <label htmlFor="lastName">Фамилия</label>
-                    <input id="lastName" type="text" name="lastName" required />
+                    <div className="register-input-wrapper">
+                        <Icon name="user" size={19} />
+                        <input id="lastName" type="text" name="lastName" autoComplete="family-name" required />
+                    </div>
 
                     <label htmlFor="email">Имейл</label>
-                    <input id="email" type="email" name="email" required />
+                    <div className="register-input-wrapper">
+                        <Icon name="mail" size={19} />
+                        <input id="email" type="email" name="email" autoComplete="email" placeholder="name@example.com" required />
+                    </div>
 
                     <label htmlFor="phone">Телефон</label>
-                    <input id="phone" type="tel" name="phone" required />
+                    <div className="register-input-wrapper">
+                        <Icon name="phone" size={19} />
+                        <input id="phone" type="tel" name="phone" autoComplete="tel" required />
+                    </div>
 
                     <label htmlFor="password">Парола</label>
-                    <input id="password" type="password" name="password" minLength={6} required />
-                    
-                    <button type="submit">Регистрация</button>
-                    {error && <div className="register-error" role="alert">{error}</div>}
+                    <div className="register-input-wrapper">
+                        <Icon name="lock" size={19} />
+                        <input
+                            id="password"
+                            type={showPassword ? 'text' : 'password'}
+                            name="password"
+                            autoComplete="new-password"
+                            minLength={6}
+                            required
+                        />
+                        <button
+                            className="toggle-password"
+                            type="button"
+                            aria-label={showPassword ? 'Скрий паролата' : 'Покажи паролата'}
+                            aria-pressed={showPassword}
+                            onClick={() => setShowPassword(value => !value)}
+                        >
+                            <Icon name={showPassword ? 'eyeOff' : 'eye'} size={19} />
+                        </button>
+                    </div>
 
+                    <button type="submit">
+                        Регистрация <Icon name="arrowRight" size={18} />
+                    </button>
+                    {error && <div className="register-error" role="alert">{error}</div>}
                 </form>
             </div>
         </div>
-
     );
 }
 
