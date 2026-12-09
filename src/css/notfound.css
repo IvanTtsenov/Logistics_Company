@@ -1,5 +1,8 @@
 .not-found {
     min-height: 100vh;
+    min-height: 100dvh;
+    padding: 24px 16px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -12,8 +15,13 @@
 
 .not-found h1 {
     margin: 0;
-    font-size: 72px;
+    font-size: clamp(48px, 15vw, 72px);
     color: #2563eb;
+}
+
+.not-found p {
+    margin: 0;
+    font-size: clamp(16px, 4vw, 20px);
 }
 
 .not-found a {
