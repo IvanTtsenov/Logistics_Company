@@ -1,3 +1,4 @@
+import { readAuthSession } from "./authService";
 
 export const API_URL = "";
 
@@ -48,6 +49,83 @@ export async function getCurrentUser(token) {
     }
 
     return response.json();
+}
+
+//Създаване на пратка до офис или адрес
+export async function createShipment(data) {
+    const session = readAuthSession();
+
+    if (!session?.token) {
+        throw new Error("Трябва да влезете в профила си.");
+    }
+
+    const response = await fetch(`${API_URL}/api/shipments`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session.token}`,
+        },
+        body: JSON.stringify(data),
+    });
+
+    if (!response.ok) {
+        throw new Error(
+            await readError(response, "Регистрацията на пратката беше неуспешна.")
+        );
+    }
+
+    return await response.json();
+}
+
+// Получаване на всички потребители
+export async function getUsers() {
+    const session = readAuthSession();
+
+    if (!session?.token) {
+        throw new Error("Трябва да влезете в профила си.");
+    }
+
+    const response = await fetch(`${API_URL}/api/users`, {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${session.token}`,
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error(
+            await readError(response, "Неуспешно зареждане на потребителите.")
+        );
+    }
+
+    return await response.json();
+}
+
+
+// Промяна на роля на потребител
+export async function changeUserRole(id, role) {
+    const session = readAuthSession();
+
+    if (!session?.token) {
+        throw new Error("Трябва да влезете в профила си.");
+    }
+
+    const response = await fetch(`${API_URL}/api/users/${id}/role`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${session.token}`,
+        },
+        body: JSON.stringify({ role }),
+    });
+
+    if (!response.ok) {
+        throw new Error(
+            await readError(response, "Промяната на ролята беше неуспешна.")
+        );
+    }
+
+    return await response.json();
 }
 
 // Прочитане на съобщенията за грешка от backend

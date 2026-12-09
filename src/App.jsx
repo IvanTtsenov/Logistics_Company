@@ -7,6 +7,8 @@ import Dashboard from './pages/Dashboard.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { getCurrentUser } from './services/api.js';
 import { clearAuthSession, readAuthSession, saveAuthSession } from './services/authService.js';
+import ShipmentForm from './pages/ShipmentForm.jsx';
+import AdminPage from './pages/adminPage.jsx';
 
 // /login and /register: only for logged-out users
 function OnlyLoggedOutPages({ session }) {
@@ -19,6 +21,13 @@ function LoggedInOrOut({ session, checking }) {
         return <div className="app-loading" role="status">Проверка на сесията...</div>;
     }
     return session ? <Outlet /> : <Navigate to="/login" replace />;
+}
+
+// /admin: only for administrators
+function AdminOnly({ session }) {
+    return session?.user?.role === "ADMIN"
+        ? <Outlet />
+        : <Navigate to="/dashboard" replace />;
 }
 
 function App() {
@@ -71,6 +80,11 @@ function App() {
 
                 <Route element={<LoggedInOrOut session={session} checking={checkingSession} />}>
                     <Route path="/dashboard" element={<Dashboard user={session?.user} onLogout={handleLogout} />} />
+                    <Route path="/shipments" element={<ShipmentForm />} />
+                        <Route element={<AdminOnly session={session} />}>
+                            <Route path="/admin" element={<AdminPage />} /></Route>
+                        <Route path="/admin" element={<AdminPage user={session?.user} onLogout={handleLogout} />} />
+                    {/* <Route path="/admin/users/:id/role" element={<RoleChangePage />} />               */}
                 </Route>
 
                 <Route path="*" element={<NotFound />} />
