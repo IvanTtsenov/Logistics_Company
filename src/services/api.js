@@ -73,7 +73,6 @@ export async function createShipment(data) {
             await readError(response, "Регистрацията на пратката беше неуспешна.")
         );
     }
-
     return await response.json();
 }
 

@@ -8,11 +8,12 @@ import NotFound from './pages/NotFound.jsx';
 import { getCurrentUser } from './services/api.js';
 import { clearAuthSession, readAuthSession, saveAuthSession } from './services/authService.js';
 import ShipmentForm from './pages/ShipmentForm.jsx';
-import AdminPage from './pages/adminPage.jsx';
+import AdminPage from './pages/AdminPage.jsx';
 
 // /login and /register: only for logged-out users
 function OnlyLoggedOutPages({ session }) {
-    return session ? <Navigate to="/dashboard" replace /> : <Outlet />;
+    return session ? <Navigate to={session.user?.role === "ADMIN" ? '/admin' : '/dashboard'} replace /> 
+    : <Outlet />;
 }
 
 // /dashboard: only for logged-in users
@@ -23,7 +24,6 @@ function LoggedInOrOut({ session, checking }) {
     return session ? <Outlet /> : <Navigate to="/login" replace />;
 }
 
-// /admin: only for administrators
 function AdminOnly({ session }) {
     return session?.user?.role === "ADMIN"
         ? <Outlet />
@@ -59,7 +59,8 @@ function App() {
 
     function handleLogin(tokenResponse, user) {
         setSession(saveAuthSession(tokenResponse, user));
-        navigate('/dashboard');
+        console.log(tokenResponse.role);
+        navigate(tokenResponse.role === "ADMIN" ? '/admin' : '/dashboard');
     }
 
     function handleLogout() {
@@ -82,9 +83,8 @@ function App() {
                     <Route path="/dashboard" element={<Dashboard user={session?.user} onLogout={handleLogout} />} />
                     <Route path="/shipments" element={<ShipmentForm />} />
                         <Route element={<AdminOnly session={session} />}>
-                            <Route path="/admin" element={<AdminPage />} /></Route>
-                        <Route path="/admin" element={<AdminPage user={session?.user} onLogout={handleLogout} />} />
-                    {/* <Route path="/admin/users/:id/role" element={<RoleChangePage />} />               */}
+                            <Route path="/admin" element={<AdminPage user={session?.user} onLogout={handleLogout} />} />
+                        </Route>
                 </Route>
 
                 <Route path="*" element={<NotFound />} />

@@ -1,17 +1,20 @@
-
 import "../css/admin.css";
 
 import Header from "../components/Header.jsx";
 import Footer from "../components/Footer.jsx";
 
-import { getUsers } from "../services/api";
+import { changeUserRole, getUsers } from "../services/api";
 import { useEffect, useState } from "react";
-import { Link } from "react-router";
 
 function AdminPage({ user, onLogout }) {
     const [users, setUsers] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    const [selectedUser, setSelectedUser] = useState(null);
+    const [newRole, setNewRole] = useState("CLIENT");
+    const [saving, setSaving] = useState(false);
+    const [saveError, setSaveError] = useState("");
 
     useEffect(() => {
         let active = true;
@@ -48,6 +51,53 @@ function AdminPage({ user, onLogout }) {
             active = false;
         };
     }, []);
+
+    useEffect(() => {
+        if (!selectedUser) return;
+
+        function handleKeyDown(e) {
+            if (e.key === "Escape" && !saving) {
+                setSelectedUser(null);
+            }
+        }
+
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [selectedUser, saving]);
+
+    function openModal(u) {
+        setSelectedUser(u);
+        setNewRole(u.role);
+        setSaveError("");
+    }
+
+    function closeModal() {
+        if (!saving) {
+            setSelectedUser(null);
+        }
+    }
+
+    // NEW: PUT /api/users/{id}/role
+    async function handleSaveRole(e) {
+        e.preventDefault();
+
+        try {
+            setSaving(true);
+            setSaveError("");
+
+            const updated = await changeUserRole(selectedUser.id, newRole);
+
+            // обновяваме реда в списъка без ново зареждане
+            setUsers(list =>
+                list.map(u => (u.id === updated.id ? { ...u, role: updated.role } : u))
+            );
+            setSelectedUser(null);
+        } catch (err) {
+            setSaveError(err.message);
+        } finally {
+            setSaving(false);
+        }
+    }
 
     return (
         <div className="admin-shell">
@@ -110,12 +160,13 @@ function AdminPage({ user, onLogout }) {
                                         {user.role}
                                     </span>
 
-                                    <Link
-                                        to={`/admin/users/${user.id}/role`}
+                                    <button
+                                        type="button"
                                         className="admin-change-role"
+                                        onClick={() => openModal(user)}
                                     >
                                         Промени роля
-                                    </Link>
+                                    </button>
                                 </li>
                             ))}
                         </ol>
@@ -126,6 +177,58 @@ function AdminPage({ user, onLogout }) {
             </main>
 
             <Footer />
+
+            {selectedUser && (
+                <div className="admin-modal-overlay" onClick={closeModal}>
+                    <form
+                        className="admin-modal"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="role-modal-title"
+                        onClick={(e) => e.stopPropagation()}
+                        onSubmit={handleSaveRole}
+                    >
+                        <h2 id="role-modal-title">Промяна на роля</h2>
+                        <p className="admin-modal-user">{selectedUser.email}</p>
+
+                        <label htmlFor="newRole">Нова роля</label>
+                        <select
+                            id="newRole"
+                            value={newRole}
+                            onChange={(e) => setNewRole(e.target.value)}
+                            disabled={saving}
+                        >
+                            <option value="CLIENT">CLIENT</option>
+                            <option value="EMPLOYEE">EMPLOYEE</option>
+                            <option value="ADMIN">ADMIN</option>
+                        </select>
+
+                        {saveError && (
+                            <p className="admin-error" role="alert">
+                                {saveError}
+                            </p>
+                        )}
+
+                        <div className="admin-modal-actions">
+                            <button
+                                type="button"
+                                className="admin-modal-cancel"
+                                onClick={closeModal}
+                                disabled={saving}
+                            >
+                                Отказ
+                            </button>
+                            <button
+                                type="submit"
+                                className="admin-modal-save"
+                                disabled={saving || newRole === selectedUser.role}
+                            >
+                                {saving ? "Запазване..." : "Запази"}
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            )}
 
         </div>
     );
