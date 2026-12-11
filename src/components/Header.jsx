@@ -7,12 +7,13 @@ import '../css/header.css';
 function Header({ user, onLogout, dashboard = false }) {
     const [menuOpen, setMenuOpen] = useState(false);
 
-    const closeMenu = () => setMenuOpen(false);
+    function closeMenu() {
+        setMenuOpen(false);
+    }
 
     return (
         <header className="site-header">
             <div className="site-header-inner">
-
                 <Link
                     to="/"
                     className="site-brand"
@@ -24,9 +25,7 @@ function Header({ user, onLogout, dashboard = false }) {
                     </span>
 
                     <span className="logo-text">
-                        <strong>
-                            LOGIS<span>.</span>
-                        </strong>
+                        <strong>LOGIS.<span></span></strong>
                         <small>ЛОГИСТИЧНА СИСТЕМА</small>
                     </span>
                 </Link>
@@ -53,6 +52,16 @@ function Header({ user, onLogout, dashboard = false }) {
                     >
                         Начало
                     </NavLink>
+
+                    {user && (
+                        <NavLink
+                            to="/shipments"
+                            className={({ isActive }) => isActive ? 'nav-selected' : ''}
+                            onClick={closeMenu}
+                        >
+                            Пратки
+                        </NavLink>
+                    )}
 
                     {!dashboard && (
                         <>

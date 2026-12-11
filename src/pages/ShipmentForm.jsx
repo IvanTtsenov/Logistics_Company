@@ -1,11 +1,14 @@
 
 import "../css/shipment.css";
 
+import Header from "../components/Header.jsx";
+import Footer from "../components/Footer.jsx";
+
 import { createShipment } from "../services/api";
-import { Link, useNavigate } from "react-router";
+import { useNavigate } from "react-router";
 import { useState } from "react";
 
-function ShipmentForm() {
+function ShipmentForm({ user, onLogout }) {
     const navigate = useNavigate();
 
     const [error, setError] = useState("");
@@ -80,15 +83,10 @@ function ShipmentForm() {
 
     return (
         <div className="shipment-shell">
-
-            <div className="shipment-links">
-                <Link to="/">← Към началото</Link>
-                <Link to="/dashboard">Към таблото</Link>
-            </div>
+            <Header user={user} onLogout={onLogout} />
 
             <div className="shipment-page">
                 <form className="shipment-form" onSubmit={handleSubmit}>
-
                     <h2>Регистрация на пратка</h2>
 
                     <label htmlFor="senderId">ID на подателя</label>
@@ -134,7 +132,7 @@ function ShipmentForm() {
                             id="deliveryType"
                             name="deliveryType"
                             value={deliveryType}
-                            onChange={(e) => setDeliveryType(e.target.value)}
+                            onChange={e => setDeliveryType(e.target.value)}
                             required
                         >
                             <option value="TO_OFFICE">До офис</option>
@@ -188,9 +186,10 @@ function ShipmentForm() {
                             {error}
                         </div>
                     )}
-
                 </form>
             </div>
+
+            <Footer />
         </div>
     );
 }

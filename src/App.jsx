@@ -81,7 +81,7 @@ function App() {
 
                 <Route element={<LoggedInOrOut session={session} checking={checkingSession} />}>
                     <Route path="/dashboard" element={<Dashboard user={session?.user} onLogout={handleLogout} />} />
-                    <Route path="/shipments" element={<ShipmentForm />} />
+                    <Route path="/shipments" element={<ShipmentForm user={session?.user} onLogout={handleLogout} /> } />
                         <Route element={<AdminOnly session={session} />}>
                             <Route path="/admin" element={<AdminPage user={session?.user} onLogout={handleLogout} />} />
                         </Route>
