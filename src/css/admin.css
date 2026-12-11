@@ -339,3 +339,231 @@
         padding: 12px 8px;
     }
 }
+
+/* ---------- Търсачка по имейл ---------- */
+
+.admin-search {
+    position: relative;
+    margin-bottom: 16px;
+}
+
+.admin-search-input {
+    width: 100%;
+    padding: 12px 14px 12px 42px;
+    color: #0f172a;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 14px center;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 15px;
+}
+
+.admin-search-input:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 1px;
+    border-color: transparent;
+}
+
+/* Падащ списък под полето */
+
+.admin-search-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    z-index: 50;
+    max-height: 460px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+}
+
+.admin-search-results {
+    margin: 0;
+    padding: 6px;
+    list-style: none;
+}
+
+.admin-search-result {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.admin-search-result.is-active {
+    background: #eff6ff;
+}
+
+.admin-search-main {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    min-width: 0;
+}
+
+.admin-search-id {
+    flex-shrink: 0;
+    min-width: 64px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.admin-search-email {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-search-email mark {
+    color: #1d4ed8;
+    background: #dbeafe;
+    border-radius: 3px;
+    font-weight: 700;
+}
+
+.admin-search-note {
+    margin: 0;
+    padding: 12px 14px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.admin-search-results + .admin-search-note {
+    border-top: 1px solid #e2e8f0;
+}
+
+/* ---------- Страници ---------- */
+
+.admin-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.admin-pagination-info {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.admin-pagination-controls {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.admin-page-numbers {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.admin-page-btn {
+    min-width: 36px;
+    height: 36px;
+    padding: 0 10px;
+    color: #334155;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-page-btn:hover:not(:disabled):not(.is-active) {
+    background: #f1f5f9;
+}
+
+.admin-page-btn.is-active {
+    color: white;
+    background: #2563eb;
+    border-color: #2563eb;
+    cursor: default;
+}
+
+.admin-page-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.admin-page-btn:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+.admin-page-dots {
+    padding: 0 4px;
+    color: #64748b;
+}
+
+.admin-page-status {
+    display: none;
+    padding: 0 8px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-page-size {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.admin-page-size select {
+    padding: 7px 8px;
+    color: #0f172a;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font: inherit;
+    font-size: 13px;
+}
+
+/* Телефон: вместо номера на страници – „3 / 120“ */
+
+@media (max-width: 650px) {
+    .admin-pagination {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .admin-pagination-controls {
+        justify-content: center;
+    }
+
+    .admin-page-numbers {
+        display: none;
+    }
+
+    .admin-page-status {
+        display: inline;
+    }
+
+    .admin-page-size {
+        justify-content: center;
+    }
+
+    .admin-search-dropdown {
+        max-height: 280px;
+    }
+}
