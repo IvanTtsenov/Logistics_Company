@@ -29,7 +29,7 @@ function Register() {
         try {
             setError('');
             await register(data);
-            navigate('/');
+            navigate('/login');
         } catch (err) {
             setError(err.message);
         }
@@ -39,7 +39,6 @@ function Register() {
         <div className="registration-shell">
             <div className="register-links">
                 <Link to="/">← Към началото</Link>
-                <Link to="/login">Вече имаш профил? Вход</Link>
             </div>
             <div className="register-page">
                 <form className="register-form" onSubmit={handleSubmit}>
@@ -95,6 +94,9 @@ function Register() {
                         Регистрация <Icon name="arrowRight" size={18} />
                     </button>
                     {error && <div className="register-error" role="alert">{error}</div>}
+                    <p className="register-login-link">
+                        Вече имаш профил? <Link to="/login">Вход</Link>
+                    </p>
                 </form>
             </div>
         </div>

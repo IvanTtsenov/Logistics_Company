@@ -128,3 +128,20 @@
     justify-content: center;
     gap: 8px;
 }
+
+.register-login-link {
+    margin: 20px 0 0;
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.register-login-link a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.register-login-link a:hover {
+    text-decoration: underline;
+}
