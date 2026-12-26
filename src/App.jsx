@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Routes, Route, Navigate, Outlet, useNavigate, useLocation } from 'react-router';
 import Home from './pages/Home.jsx';
+import About from './pages/About.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Dashboard from './pages/Dashboard.jsx';
@@ -9,6 +10,7 @@ import { getCurrentUser } from './services/api.js';
 import { clearAuthSession, readAuthSession, saveAuthSession } from './services/authService.js';
 import ShipmentForm from './pages/ShipmentForm.jsx';
 import AdminPage from './pages/AdminPage.jsx';
+
 
 // /login and /register: only for logged-out users
 function OnlyLoggedOutPages({ session }) {
@@ -73,6 +75,7 @@ function App() {
         <>
             <Routes>
                 <Route path="/" element={<Home user={session?.user} onNavigate={navigate} onLogout={handleLogout} />} />
+                <Route path="/about" element={<About user={session?.user} onNavigate={navigate} onLogout={handleLogout} />} />
 
                 <Route element={<OnlyLoggedOutPages session={session} />}>
                     <Route path="/login" element={<Login onLogin={handleLogin} />} />
