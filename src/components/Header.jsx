@@ -64,16 +64,14 @@ function Header({ user, onLogout, dashboard = false }) {
                     )}
 
                     {!dashboard && (
-                        <>
-                            <a href="#services" onClick={closeMenu}>
-                                Услуги
-                            </a>
-
-                            <a href="#how-it-works" onClick={closeMenu}>
-                                Как работи
-                            </a>
-                        </>
-                    )}
+                         <NavLink
+                             to="/about"
+                             className={({ isActive }) => isActive ? 'nav-selected' : ''}
+                             onClick={closeMenu}
+                         >
+                           За нас
+                        </NavLink>
+                   )}
 
                     {user ? (
                         <div className="nav-actions">
