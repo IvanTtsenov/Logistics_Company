@@ -1,0 +1,236 @@
+/* Back link */
+
+.shipments-back {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 25px;
+    color: #3468ed;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.shipments-back:hover {
+    color: #204dbb;
+    text-decoration: underline;
+}
+
+/* Filters */
+
+.shipments-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1.2fr auto;
+    align-items: end;
+    gap: 20px;
+    padding: 25px;
+    background: #ffffff;
+    border: 1px solid #e6edf5;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(31, 52, 76, 0.04);
+}
+
+.shipments-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.shipments-field label {
+    color: #294158;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.shipments-field input,
+.shipments-field select {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    background: #f8faff;
+    border: 1px solid #dce5ef;
+    border-radius: 10px;
+    color: #294158;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.shipments-field input::placeholder {
+    color: #8b9caf;
+}
+
+.shipments-field select {
+    cursor: pointer;
+}
+
+.shipments-field input:focus,
+.shipments-field select:focus {
+    outline: none;
+    border-color: #3468ed;
+    box-shadow: 0 0 0 3px rgba(52, 104, 237, 0.12);
+}
+
+/* Clear button */
+
+.shipments-clear {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 46px;
+    padding: 0 20px;
+    background: #edf3ff;
+    border: 1px solid #dce7ff;
+    border-radius: 10px;
+    color: #3468ed;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s;
+}
+
+.shipments-clear:hover {
+    background: #3468ed;
+    color: #ffffff;
+}
+
+/* Results */
+
+.shipments-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 16px;
+    background: #edf3ff;
+    border-radius: 20px;
+    color: #3468ed;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Table */
+
+.my-shipments-table {
+    min-width: 950px;
+}
+
+.my-shipments-table th {
+    padding: 17px 20px;
+}
+
+.my-shipments-table td {
+    padding: 21px 20px;
+}
+
+.my-shipments-table td:nth-child(4),
+.my-shipments-table td:nth-child(5),
+.my-shipments-table td:nth-child(6) {
+    white-space: nowrap;
+}
+
+/* Empty results */
+
+.shipments-reset {
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: #3468ed;
+    border: none;
+    border-radius: 10px;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.shipments-reset:hover {
+    background: #2453ce;
+}
+
+/* Pagination */
+
+.shipments-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 22px 28px;
+    border-top: 1px solid #edf1f6;
+}
+
+.shipments-pagination span {
+    color: #647990;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.shipments-pagination button {
+    padding: 11px 18px;
+    background: #ffffff;
+    border: 1px solid #dce5ef;
+    border-radius: 10px;
+    color: #3468ed;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.shipments-pagination button:hover:not(:disabled) {
+    background: #edf3ff;
+    border-color: #3468ed;
+}
+
+.shipments-pagination button:disabled {
+    background: #f7f9fc;
+    color: #a4b1c2;
+    cursor: not-allowed;
+}
+
+/* Tablet */
+
+@media (max-width: 1000px) {
+    .shipments-filters {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .shipments-filters {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 20px;
+    }
+
+    .shipments-field input,
+    .shipments-field select {
+        font-size: 16px;
+    }
+
+    .shipments-clear {
+        width: 100%;
+    }
+
+    .shipments-pagination {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .shipments-pagination span {
+        width: 100%;
+        order: -1;
+        text-align: center;
+    }
+
+    .shipments-pagination button {
+        padding: 10px 14px;
+        font-size: 13px;
+    }
+
+    .shipments-back {
+        margin-bottom: 20px;
+    }
+}
