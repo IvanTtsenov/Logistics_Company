@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router';
 import Icon from './Icon.jsx';
@@ -53,7 +52,7 @@ function Header({ user, onLogout, dashboard = false }) {
                         Начало
                     </NavLink>
 
-                    {user && (
+                    {(user?.role === 'EMPLOYEE' || user?.role === 'ADMIN') && (
                         <NavLink
                             to="/shipments"
                             className={({ isActive }) => isActive ? 'nav-selected' : ''}
@@ -64,14 +63,14 @@ function Header({ user, onLogout, dashboard = false }) {
                     )}
 
                     {!dashboard && (
-                         <NavLink
-                             to="/about"
-                             className={({ isActive }) => isActive ? 'nav-selected' : ''}
-                             onClick={closeMenu}
-                         >
-                           За нас
+                        <NavLink
+                            to="/about"
+                            className={({ isActive }) => isActive ? 'nav-selected' : ''}
+                            onClick={closeMenu}
+                        >
+                            За нас
                         </NavLink>
-                   )}
+                    )}
 
                     {user ? (
                         <div className="nav-actions">
