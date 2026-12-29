@@ -1,0 +1,486 @@
+/* Dashboard */
+
+.dashboard-main {
+    max-width: 1256px;
+    min-height: 80vh;
+    margin: 0 auto;
+    padding: 55px 27px 80px;
+}
+
+/* Welcome */
+
+.dashboard-welcome {
+    margin-bottom: 35px;
+}
+
+.dashboard-welcome h1 {
+    margin: 16px 0 10px;
+    color: #1f344c;
+    font-size: clamp(32px, 3.5vw, 42px);
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+}
+
+.dashboard-welcome h1 span {
+    color: #3468ed;
+}
+
+.dashboard-welcome p {
+    margin: 0;
+    color: #647990;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Statistics */
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.dashboard-main .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 25px 22px;
+    background: #ffffff;
+    border: 1px solid #e6edf5;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(31, 52, 76, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-main .stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px rgba(31, 52, 76, 0.08);
+}
+
+.dashboard-main .stat-card p {
+    margin: 0 0 8px;
+    color: #647990;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.dashboard-main .stat-card h2 {
+    margin: 0;
+    color: #1f344c;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-main .stat-card > div:last-child {
+    min-width: 0;
+}
+
+/* Icons */
+
+.dashboard-main .stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+}
+
+.dashboard-main .stat-icon span {
+    font-size: 29px;
+    font-weight: 600;
+}
+
+.dashboard-main .stat-blue {
+    background: #edf3ff;
+    color: #3468ed;
+}
+
+.dashboard-main .stat-orange {
+    background: #fff3e3;
+    color: #e99020;
+}
+
+.dashboard-main .stat-green {
+    background: #e6f8ef;
+    color: #20a46b;
+}
+
+.dashboard-main .stat-purple {
+    background: #f1edff;
+    color: #8056dd;
+}
+
+/* Shipments */
+
+.dashboard-shipments {
+    margin-top: 35px;
+    background: #ffffff;
+    border: 1px solid #e6edf5;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 5px 18px rgba(31, 52, 76, 0.04);
+}
+
+.dashboard-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 28px;
+}
+
+.dashboard-table-header h2 {
+    margin: 0 0 8px;
+    color: #1f344c;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+}
+
+.dashboard-table-header p {
+    margin: 0;
+    color: #647990;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.dashboard-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    color: #3468ed;
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dashboard-link:hover {
+    color: #204dbb;
+    text-decoration: underline;
+}
+
+/* Table */
+
+.dashboard-table-wrapper {
+    overflow-x: auto;
+}
+
+.dashboard-table {
+    width: 100%;
+    min-width: 800px;
+    border-collapse: collapse;
+}
+
+.dashboard-table th {
+    padding: 16px 24px;
+    background: #f7f9fc;
+    color: #647990;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: left;
+}
+
+.dashboard-table td {
+    padding: 21px 24px;
+    border-top: 1px solid #edf1f6;
+    color: #40566d;
+    font-size: 14px;
+}
+
+.dashboard-table tbody tr {
+    transition: background 0.2s;
+}
+
+.dashboard-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.dashboard-table .dashboard-number {
+    color: #3468ed;
+    font-weight: 600;
+}
+
+/* Status */
+
+.dashboard-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.dashboard-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.dashboard-status.REGISTERED {
+    background: #fff3e3;
+    color: #ab5b08;
+}
+
+.dashboard-status.DELIVERED {
+    background: #e6f8ef;
+    color: #16834e;
+}
+
+/* Empty shipments */
+
+.dashboard-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px 65px;
+    border-top: 1px solid #edf1f6;
+    text-align: center;
+}
+
+.dashboard-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 95px;
+    height: 95px;
+    background: #edf3ff;
+    color: #3468ed;
+    border-radius: 50%;
+}
+
+.dashboard-empty h3 {
+    margin: 22px 0 10px;
+    color: #1f344c;
+    font-size: 20px;
+}
+
+.dashboard-empty p {
+    max-width: 400px;
+    margin: 0;
+    color: #647990;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Account */
+
+.dashboard-account {
+    margin-top: 35px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e6edf5;
+    border-radius: 20px;
+    box-shadow: 0 5px 18px rgba(31, 52, 76, 0.04);
+}
+
+.dashboard-account-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.dashboard-account-header h2 {
+    margin: 0 0 6px;
+    color: #1f344c;
+    font-size: 21px;
+    letter-spacing: -0.5px;
+}
+
+.dashboard-account-header p {
+    margin: 0;
+    color: #647990;
+    font-size: 14px;
+}
+
+.dashboard-account-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid #edf1f6;
+}
+
+.dashboard-account-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.dashboard-account-details span {
+    color: #647990;
+    font-size: 13px;
+}
+
+.dashboard-account-details strong {
+    color: #1f344c;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* Loading */
+
+.dashboard-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 70px 20px;
+    background: #ffffff;
+    border: 1px solid #e6edf5;
+    border-radius: 18px;
+    color: #647990;
+    font-size: 15px;
+}
+
+.dashboard-loading p {
+    margin: 0;
+}
+
+.dashboard-spinner {
+    width: 38px;
+    height: 38px;
+    border: 4px solid #e6edff;
+    border-top-color: #3468ed;
+    border-radius: 50%;
+    animation: dashboard-spin 0.8s linear infinite;
+}
+
+@keyframes dashboard-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Error */
+
+.dashboard-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 25px;
+    background: #fff2f2;
+    border: 1px solid #f5cdcd;
+    border-radius: 14px;
+    color: #b83535;
+}
+
+.dashboard-error p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.dashboard-error button {
+    padding: 10px 18px;
+    background: #ffffff;
+    border: 1px solid #f0baba;
+    border-radius: 9px;
+    color: #b83535;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dashboard-error button:hover {
+    background: #ffe3e3;
+}
+
+/* Tablet */
+
+@media (max-width: 1050px) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+
+@media (max-width: 600px) {
+    .dashboard-main {
+        padding: 35px 18px 55px;
+    }
+
+    .dashboard-welcome {
+        margin-bottom: 25px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 31px;
+    }
+
+    .dashboard-welcome p {
+        font-size: 14px;
+    }
+
+    .dashboard-stats {
+        gap: 12px;
+    }
+
+    .dashboard-main .stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 17px;
+    }
+
+    .dashboard-main .stat-card p {
+        font-size: 13px;
+    }
+
+    .dashboard-main .stat-card h2 {
+        font-size: 22px;
+    }
+
+    .dashboard-main .stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+    }
+
+    .dashboard-shipments,
+    .dashboard-account {
+        margin-top: 25px;
+    }
+
+    .dashboard-table-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 22px 18px;
+    }
+
+    .dashboard-table-header h2 {
+        font-size: 20px;
+    }
+
+    .dashboard-table-header p {
+        font-size: 13px;
+    }
+
+    .dashboard-account {
+        padding: 22px 18px;
+    }
+
+    .dashboard-account-details {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .dashboard-error {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
