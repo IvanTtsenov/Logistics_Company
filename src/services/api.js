@@ -76,6 +76,30 @@ export async function createShipment(data) {
     return await response.json();
 }
 
+// Получаване на пратките на текущия потребител
+export async function getShipments() {
+    const session = readAuthSession();
+
+    if (!session?.token) {
+        throw new Error("Трябва да влезете в профила си.");
+    }
+
+    const response = await fetch(`${API_URL}/api/shipments`, {
+        method: "GET",
+        headers: {
+            Authorization: `Bearer ${session.token}`,
+        },
+    });
+
+    if (!response.ok) {
+        throw new Error(
+            await readError(response, "Пратките не могат да бъдат заредени.")
+        );
+    }
+
+    return await response.json();
+}
+
 // Получаване на всички потребители
 export async function getUsers() {
     const session = readAuthSession();
