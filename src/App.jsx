@@ -5,6 +5,7 @@ import About from './pages/About.jsx';
 import Login from './pages/Login.jsx';
 import Register from './pages/Register.jsx';
 import Dashboard from './pages/Dashboard.jsx';
+import MyShipments from './pages/MyShipments.jsx';
 import NotFound from './pages/NotFound.jsx';
 import { getCurrentUser } from './services/api.js';
 import { clearAuthSession, readAuthSession, saveAuthSession } from './services/authService.js';
@@ -84,6 +85,11 @@ function App() {
 
                 <Route element={<LoggedInOrOut session={session} checking={checkingSession} />}>
                     <Route path="/dashboard" element={<Dashboard user={session?.user} onLogout={handleLogout} />} />
+                     <Route path="/my-shipments" element={
+                         session?.user?.role === "CLIENT"
+                             ? <MyShipments user={session.user} onLogout={handleLogout} />
+                             : <Navigate to="/dashboard" replace />
+                    } />
                     <Route path="/shipments" element={<ShipmentForm user={session?.user} onLogout={handleLogout} /> } />
                         <Route element={<AdminOnly session={session} />}>
                             <Route path="/admin" element={<AdminPage user={session?.user} onLogout={handleLogout} />} />
