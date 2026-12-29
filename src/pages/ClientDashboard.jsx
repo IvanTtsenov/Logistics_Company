@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router';
 import Header from '../components/Header.jsx';
 import Footer from '../components/Footer.jsx';
 import Icon from '../components/Icon.jsx';
@@ -10,7 +11,6 @@ function ClientDashboard({ user, onLogout }) {
     const [shipments, setShipments] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState('');
-    const [showAll, setShowAll] = useState(false);
 
     useEffect(() => {
         let active = true;
@@ -48,7 +48,7 @@ function ClientDashboard({ user, onLogout }) {
     const delivered = shipments.filter(shipment => shipment.status === 'DELIVERED').length;
     const totalPrice = shipments.reduce((sum, shipment) => sum + Number(shipment.price ?? 0), 0);
 
-    const visibleShipments = showAll ? shipments : shipments.slice(0, 5);
+    const visibleShipments = shipments.slice(0, 5);
 
     function formatDate(date) {
         if (!date) {
@@ -152,20 +152,14 @@ function ClientDashboard({ user, onLogout }) {
                         <section className="dashboard-shipments">
                             <div className="dashboard-table-header">
                                 <div>
-                                    <h2>{showAll ? 'Моите пратки' : 'Последни пратки'}</h2>
+                                    <h2>Последни пратки</h2>
                                     <p>Преглед на изпратените и получените от вас пратки.</p>
                                 </div>
 
-                                {shipments.length > 5 && (
-                                    <button
-                                        type="button"
-                                        className="dashboard-link"
-                                        onClick={() => setShowAll(!showAll)}
-                                    >
-                                        {showAll ? 'Покажи по-малко' : 'Виж всички'}
-                                        <Icon name="arrowRight" size={17} />
-                                    </button>
-                                )}
+                                <Link to="/my-shipments" className="dashboard-link">
+                                   Виж всички
+                                   <Icon name="arrowRight" size={17} />
+                                   </Link>
                             </div>
 
                             {shipments.length === 0 ? (
